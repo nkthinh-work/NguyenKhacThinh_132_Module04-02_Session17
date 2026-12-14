@@ -1,0 +1,12 @@
+<configuration>
+  <springProperty scope="context" name="appName" source="spring.application.name" defaultValue="storex-service"/>
+  <appender name="LOGSTASH" class="net.logstash.logback.appender.LogstashTcpSocketAppender">
+    <destination>${LOGSTASH_DESTINATION:-logstash:5000}</destination>
+    <ringBufferSize>16384</ringBufferSize>
+    <appendTimeout>0</appendTimeout>
+    <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+      <customFields>{"app_name":"${appName}"}</customFields>
+    </encoder>
+  </appender>
+  <root level="INFO"><appender-ref ref="LOGSTASH"/></root>
+</configuration>

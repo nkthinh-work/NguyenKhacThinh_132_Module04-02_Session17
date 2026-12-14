@@ -1,0 +1,16 @@
+filebeat.inputs:
+- type: log
+  enabled: true
+  paths:
+  - /logs/storex.log
+  - /logs/storex-*.log
+  json.keys_under_root: true
+  json.add_error_key: true
+  json.overwrite_keys: true
+output.elasticsearch:
+  hosts:
+  - http://elasticsearch:9200
+setup.kibana:
+  host: http://kibana:5601
+setup.ilm.enabled: false
+setup.template.enabled: true
